@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>About</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman', serif;}
+body{background: linear-gradient(135deg,#d0f0c0,#e0f7d9,#f0fff0); color:#333;}
+header{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);padding:20px 0;}
+nav{display:flex;justify-content:center;gap:50px;}
+nav a{text-decoration:none;color:#333;font-weight:600;position:relative;padding-bottom:5px;}
+nav a.active::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:#4a90e2;}
+section{min-height:100vh;padding:120px 10%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;}
+footer{background:#4a90e2;color:white;text-align:center;padding:30px;}
+.card{background:white;padding:40px;border-radius:30px;box-shadow:0 15px 40px rgba(0,0,0,0.08);max-width:700px;width:100%;text-align:left;line-height:1.6;}
+.card p span{display:block;}
+.slide-up{opacity:0;transform:translateY(50px);transition:all 1s ease;}
+.slide-up.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="home.html">Home</a>
+<a href="about.html" class="active">About</a>
+<a href="skills.html">Skills</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section>
+<div class="card slide-up">
+<h2>Biodata</h2>
+<p><span><strong>Nama:</strong> WINDY OKTAVIA CAHYANI</span></p>
+<p><span><strong>Tanggal Lahir:</strong> TRENGGALEK, 26 OKTOBER 2009</span></p>
+<p><span><strong>Pendidikan:</strong></span>
+<span>SDN 1 GADOR</span>
+<span>SMPN 1 DURENAN</span>
+<span>SMKN 1 POGALAN</span>
+</p>
+<p><span><strong>Makanan Kesukaan:</strong> BAKSO</span></p>
+<p><span><strong>Hobi:</strong> VOLLEYBALL</span></p>
+</div>
+
+<div class="card slide-up">
+<p>Hola, saya Windy Oktavia Cahyani dapat dipanggil "via". Jujur, SMK Negeri 1 Pogalan dulunya bukan merupakan sekolah tujuan utama saya. Namun, ketertarikan saya yang besar pada dunia teknologi membawa saya ke sini karena jurusan Teknik Kompter dan Jaringan yang memang keinginan saya. Saya percaya bahwa kesuksesan tidak hanya ditentukan oleh di mana kita belajar, tetapi seberapa besar tekad kita untuk berkembang. Komitmen saya, dapat memanfaatkan ilmu disini agar berkembang menjadi pribadi yang lebih baik serta bermanfaat di industri teknolgi.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2025 My Portfolio</p>
+</footer>
+
+<script>
+const slidersUp = document.querySelectorAll('.slide-up');
+const observerUp = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('show');}
+  });
+},{threshold:0.3});
+slidersUp.forEach(slider=>observerUp.observe(slider));
+</script>
+
+</body>
+</html>

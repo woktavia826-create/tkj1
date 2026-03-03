@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Skills</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman', serif;}
+body{background: linear-gradient(135deg,#d0f0c0,#e0f7d9,#f0fff0); color:#333;}
+header{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);padding:20px 0;}
+nav{display:flex;justify-content:center;gap:50px;}
+nav a{text-decoration:none;color:#333;font-weight:600;position:relative;padding-bottom:5px;}
+nav a.active::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:#4a90e2;}
+section{min-height:100vh;padding:120px 10%;display:flex;align-items:center;justify-content:center;}
+footer{background:#4a90e2;color:white;text-align:center;padding:30px;}
+.card{background:white;padding:40px;border-radius:30px;box-shadow:0 15px 40px rgba(0,0,0,0.08);max-width:900px;width:100%;text-align:left;margin-bottom:30px;}
+table{border-collapse:collapse;width:100%;font-size:18px;}
+th, td{border:2px solid #4a90e2;padding:15px;text-align:left;}
+th{background:#4a90e2;color:white;font-size:20px;}
+tr:nth-child(even){background:#e0f7d9;}
+.slide-down{opacity:0;transform:translateY(-50px);transition:all 1s ease;}
+.slide-down.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="home.html">Home</a>
+<a href="about.html">About</a>
+<a href="skills.html" class="active">Skills</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section>
+<div class="card slide-down">
+<h2>Skills</h2>
+<table>
+<tr>
+<th>No</th>
+<th>Keahlian</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Perakitan PC & Instalasi Perangkat Lunak</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Infrastruktur Jaringan (kabel RJ-45 & Subnetting)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Keamanan Jaringan (Network Security)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pengembangan Web Dasar (HTML & CSS)</td>
+</tr>
+</table>
+</div>
+</section>
+
+<footer>
+<p>© 2025 My Portfolio</p>
+</footer>
+
+<script>
+const slidersDown = document.querySelectorAll('.slide-down');
+const observerDown = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('show');}
+  });
+},{threshold:0.3});
+slidersDown.forEach(slider=>observerDown.observe(slider));
+</script>
+
+</body>
+</html>
